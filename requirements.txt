@@ -4,3 +4,5 @@ requests
 starlette
 itsdangerous
 jinja2
+motor
+pymongo
