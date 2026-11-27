@@ -12,7 +12,7 @@ app.add_middleware(SessionMiddleware, secret_key="DMN_SUPER_SECRET_KEY_99")
 CLIENT_ID = "1574823455298162718" 
 CLIENT_SECRET = "viYQs9mlhr9YJDpWrAsr5pUqhiXjdvu-" 
 # ⚠️ غير هذا الرابط لرابط Render بعد ما تنشئه
-REDIRECT_URI = "https://dmn-dashboard.onrender.com/callback" 
+REDIRECT_URI = "https://g-1-69oi.onrender.com/callback" 
 
 DISCORD_API = "https://discord.com/api"
 
