@@ -10,7 +10,7 @@ app = FastAPI()
 app.add_middleware(SessionMiddleware, secret_key="DMN_SUPER_SECRET_KEY_99")
 
 # ==========================================
-# ⚠️ إعدادات مهمة
+# ⚠️ إعدادات مهمة (تم تعديلها)
 # ==========================================
 CLIENT_ID = "1574823455298162718" 
 CLIENT_SECRET = "viYQs9mlhr9YJDpWrAsr5pUqhiXjdvu-" 
@@ -18,15 +18,16 @@ REDIRECT_URI = "https://g-1-69oi.onrender.com/callback"
 
 DISCORD_API = "https://discord.com/api"
 
-# ⚠️ ضع رابط قاعدة بيانات MongoDB هنا (من موقع MongoDB Atlas)
+# ✅ رابط قاعدة البيانات الخاص بك (جاهز ومعدل)
 MONGO_URI = "mongodb+srv://gadasmaeil1_db_user:czbPtIB0alk6C27X@cluster0.ddlshb0.mongodb.net/?retryWrites=true&w=majority"
+
 # الاتصال بقاعدة البيانات
 client = motor.motor_asyncio.AsyncIOMotorClient(MONGO_URI)
 db = client['dmn_bot_db']
 auto_replies_col = db['auto_replies']
 
 # ==========================================
-# التصميم (HTML/CSS) - نسخة مطورة شبيهة بـ Nova
+# التصميم (HTML/CSS)
 # ==========================================
 HTML_TEMPLATE = """
 <!DOCTYPE html>
@@ -102,7 +103,7 @@ async def callback(request: Request, code: str):
     return RedirectResponse("/dashboard")
 
 # ==========================================
-# 3. لوحة التحكم
+# 3. لوحة التحكم (السيرفرات)
 # ==========================================
 @app.get("/dashboard", response_class=HTMLResponse)
 async def dashboard(request: Request):
