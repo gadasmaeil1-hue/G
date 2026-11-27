@@ -28,34 +28,34 @@ HTML_TEMPLATE = """
     <title>DMN Dashboard | لوحة التحكم</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
-        body { background: #0f0a17; color: white; min-height: 100vh; background-image: radial-gradient(circle at top right, #2a1642 0%, #0f0a17 100%); }
-        .navbar { background: rgba(30, 20, 40, 0.8); padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #a855f7; backdrop-filter: blur(10px); }
-        .navbar h1 { color: #a855f7; font-size: 24px; font-weight: 900; }
-        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        * {{ margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }}
+        body {{ background: #0f0a17; color: white; min-height: 100vh; background-image: radial-gradient(circle at top right, #2a1642 0%, #0f0a17 100%); }}
+        .navbar {{ background: rgba(30, 20, 40, 0.8); padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #a855f7; backdrop-filter: blur(10px); }}
+        .navbar h1 {{ color: #a855f7; font-size: 24px; font-weight: 900; }}
+        .container {{ max-width: 1200px; margin: 40px auto; padding: 0 20px; }}
         
-        .login-box { text-align: center; margin-top: 100px; }
-        .btn { background: #5865F2; color: white; padding: 15px 40px; border-radius: 10px; text-decoration: none; font-size: 18px; font-weight: bold; display: inline-block; transition: 0.3s; border: none; cursor: pointer; }
-        .btn:hover { background: #4752c4; transform: scale(1.05); box-shadow: 0 10px 20px rgba(88, 101, 242, 0.4); }
+        .login-box {{ text-align: center; margin-top: 100px; }}
+        .btn {{ background: #5865F2; color: white; padding: 15px 40px; border-radius: 10px; text-decoration: none; font-size: 18px; font-weight: bold; display: inline-block; transition: 0.3s; border: none; cursor: pointer; }}
+        .btn:hover {{ background: #4752c4; transform: scale(1.05); box-shadow: 0 10px 20px rgba(88, 101, 242, 0.4); }}
         
-        .guilds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; margin-top: 30px; }
-        .guild-card { background: rgba(45, 31, 61, 0.6); border: 1px solid #a855f7; border-radius: 20px; padding: 30px; text-align: center; transition: 0.3s; backdrop-filter: blur(5px); position: relative; overflow: hidden; }
-        .guild-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(168, 85, 247, 0.3); border-color: #d8b4fe; }
-        .guild-icon { width: 100px; height: 100px; border-radius: 50%; border: 3px solid #a855f7; margin-bottom: 15px; object-fit: cover; }
-        .guild-name { font-size: 20px; font-weight: bold; margin-bottom: 20px; color: #e9d5ff; }
-        .btn-manage { background: #7e22ce; color: white; padding: 10px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block; transition: 0.3s; }
-        .btn-manage:hover { background: #9333ea; }
+        .guilds-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; margin-top: 30px; }}
+        .guild-card {{ background: rgba(45, 31, 61, 0.6); border: 1px solid #a855f7; border-radius: 20px; padding: 30px; text-align: center; transition: 0.3s; backdrop-filter: blur(5px); position: relative; overflow: hidden; }}
+        .guild-card:hover {{ transform: translateY(-10px); box-shadow: 0 15px 30px rgba(168, 85, 247, 0.3); border-color: #d8b4fe; }}
+        .guild-icon {{ width: 100px; height: 100px; border-radius: 50%; border: 3px solid #a855f7; margin-bottom: 15px; object-fit: cover; }}
+        .guild-name {{ font-size: 20px; font-weight: bold; margin-bottom: 20px; color: #e9d5ff; }}
+        .btn-manage {{ background: #7e22ce; color: white; padding: 10px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block; transition: 0.3s; }}
+        .btn-manage:hover {{ background: #9333ea; }}
         
-        .user-header { display: flex; align-items: center; gap: 15px; margin-bottom: 40px; background: rgba(45, 31, 61, 0.4); padding: 20px; border-radius: 15px; border: 1px solid #4c1d95; }
-        .user-avatar { width: 70px; height: 70px; border-radius: 50%; border: 2px solid #a855f7; }
+        .user-header {{ display: flex; align-items: center; gap: 15px; margin-bottom: 40px; background: rgba(45, 31, 61, 0.4); padding: 20px; border-radius: 15px; border: 1px solid #4c1d95; }}
+        .user-avatar {{ width: 70px; height: 70px; border-radius: 50%; border: 2px solid #a855f7; }}
         
-        .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
-        .feature-box { background: rgba(45, 31, 61, 0.6); border: 1px solid #4c1d95; padding: 25px; border-radius: 15px; text-align: center; }
-        .feature-box h3 { color: #d8b4fe; margin-bottom: 10px; }
-        .status-on { color: #10b981; font-weight: bold; }
-        .status-off { color: #ef4444; font-weight: bold; }
-        .toggle-btn { background: #4c1d95; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; margin-top: 15px; transition: 0.3s; }
-        .toggle-btn:hover { background: #7e22ce; }
+        .features-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }}
+        .feature-box {{ background: rgba(45, 31, 61, 0.6); border: 1px solid #4c1d95; padding: 25px; border-radius: 15px; text-align: center; }}
+        .feature-box h3 {{ color: #d8b4fe; margin-bottom: 10px; }}
+        .status-on {{ color: #10b981; font-weight: bold; }}
+        .status-off {{ color: #ef4444; font-weight: bold; }}
+        .toggle-btn {{ background: #4c1d95; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; margin-top: 15px; transition: 0.3s; }}
+        .toggle-btn:hover {{ background: #7e22ce; }}
     </style>
 </head>
 <body>
