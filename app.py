@@ -19,8 +19,7 @@ REDIRECT_URI = "https://g-1-69oi.onrender.com/callback"
 DISCORD_API = "https://discord.com/api"
 
 # ⚠️ ضع رابط قاعدة بيانات MongoDB هنا (من موقع MongoDB Atlas)
-MONGO_URI = "mongodb+srv://YOUR_USER:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority"
-
+MONGO_URI = "mongodb+srv://gadasmaeil1_db_user:czbPtIB0alk6C27X@cluster0.ddlshb0.mongodb.net/?retryWrites=true&w=majority"
 # الاتصال بقاعدة البيانات
 client = motor.motor_asyncio.AsyncIOMotorClient(MONGO_URI)
 db = client['dmn_bot_db']
